@@ -1,13 +1,18 @@
 import java.util.Scanner;
-import java.util.Random;
 
-public class Jogador extends Criatura{
+public class Jogador extends Criatura {
 
-    private int ataquePerto = 40;
-    private int ataqueLonge = 150;
+    private Arma[] armas = {
+            new Faca(),
+            new Pistola(),
+            new Espada(),
+            new ArcoEFlecha(),
+            new Metralhadora(),
+            new Machado()
+    };
 
     public Jogador(String nome) {
-        super(nome, 900);
+        super(nome, 1000);
     }
 
     @Override
@@ -15,36 +20,30 @@ public class Jogador extends Criatura{
         Scanner sc = new Scanner(System.in);
 
         System.out.println("Escolha sua arma: ");
-        System.out.println("1) Faca - Dano = " + ataquePerto);
-        System.out.println("2) Pistola - Dano = " + ataqueLonge + " - Chance = 50%");
+
+        int n = 0;
+        for(Arma arma : armas) {
+            n++;
+            System.out.println(n + ")");
+            arma.descricao();
+        }
 
         int escolha = sc.nextInt();
-
-        while(escolha < 1 || escolha > 2) {
+        while (escolha < 1 || escolha > n) {
             System.out.println("Número inválido, digite novamente");
             escolha = sc.nextInt();
         }
 
-        if (escolha == 1) {
-            alvo.tomaDano(this.ataquePerto);
-        } else {
-            Random rd = new Random();
-            int sorteio = rd.nextInt(100);
-            if (sorteio >= 50) {
-                alvo.tomaDano(this.ataqueLonge);
-            } else {
-                System.out.println("Ataque falhou");
-            }
-        }
+        armas[escolha - 1].acao(alvo);
     }
 
     @Override
     public void fraseApresentacao() {
-        System.out.println("Não contava com a minha astúcia");
+        System.out.println("Nathan: Não contava com a minha astúcia");
     }
 
     @Override
     public void fraseMorte() {
-        System.out.println("Eu voltarei pra te derrotar");
+        System.out.println("Nathan: Eu voltarei pra te derrotar");
     }
 }

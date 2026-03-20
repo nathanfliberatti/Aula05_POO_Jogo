@@ -7,12 +7,12 @@ public class Malignus extends Inimigo{
 
     @Override
     public void fraseApresentacao() {
-        System.out.println("Vou te matar!");
+        System.out.println("Malignus: Vou te matar!");
     }
 
     @Override
     public void fraseMorte() {
-        System.out.println("Eu voltarei para me vingar!");
+        System.out.println("Malignus: Eu voltarei para me vingar!");
     }
 }
 

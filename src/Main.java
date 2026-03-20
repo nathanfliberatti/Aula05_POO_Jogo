@@ -2,7 +2,7 @@ public class Main {
     public static void main(String[] args) {
 
         Criatura jogador = new Jogador("Nathan");
-        Criatura inimigo = new Malignus();
+        Criatura inimigo = new Demonion();
 
         System.out.println("#################");
         jogador.fraseApresentacao();
